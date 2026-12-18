@@ -4,11 +4,18 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 
-from .models import User
+from .models import User, Post
 
 
 def index(request):
-    return render(request, "network/index.html")
+    posts = Post.objects.order_by("-created_at")
+
+    if request.method == "POST" and request.user.is_authenticated:
+        content = (request.POST.get("content") or "").strip()
+        Post.objects.create(author=request.user, content=content)
+        return HttpResponseRedirect(reverse("index"))
+    
+    return render(request, "network/index.html", {"posts": posts})
 
 
 def login_view(request):

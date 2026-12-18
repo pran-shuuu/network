@@ -1,5 +1,18 @@
 {% extends "network/layout.html" %}
 
 {% block body %}
-    TODO
+    {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+            <textarea name="content">
+
+            </textarea>
+            <button type="submit">Submit</button>
+        </form>
+    {% endif %}
+    {% for post in posts %}
+        {{ post.author.username }}, 
+        {{ post.content }}, 
+        {{ post.created_at }}
+    {% endfor %}
 {% endblock %}
