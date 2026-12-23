@@ -1,0 +1,20 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+    <h1>{{ p_user.username }}</h1>
+
+    followers: {{ followers }}
+    following: {{ following }}
+
+    {% if user.is_authenticated and user != p_user %}
+    <form action="{% url 'profile' p_user.username %}" method="post">
+        {% csrf_token %}
+        {% if is_following %}
+        <button type="submit">Unfollow</button>
+        {% else %}
+        <button type="submit">Follow</button>
+        {% endif %}
+    </form>
+    {% endif %}
+
+{% endblock %}

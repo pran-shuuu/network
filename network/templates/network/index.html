@@ -4,14 +4,12 @@
     {% if user.is_authenticated %}
         <form method="post">
             {% csrf_token %}
-            <textarea name="content">
-
-            </textarea>
+            <textarea name="content" placeholder="What's happening?"></textarea>
             <button type="submit">Submit</button>
         </form>
     {% endif %}
     {% for post in posts %}
-        {{ post.author.username }}, 
+        <a href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a>, 
         {{ post.content }}, 
         {{ post.created_at }}
     {% endfor %}
