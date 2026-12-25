@@ -17,4 +17,19 @@
     </form>
     {% endif %}
 
+    <hr>
+
+    {% for post in posts %}
+        <a href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a>, 
+        {{ post.content }}, 
+        {{ post.created_at }}
+    {% endfor %}
+    {% if posts.has_previous %}
+        <a href="?page={{ posts.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    {% if posts.has_next %}
+        <a href="?page={{ posts.next_page_number }}">Next</a>
+    {% endif %}
+
 {% endblock %}

@@ -3,12 +3,13 @@ from django.db import IntegrityError
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 
 from .models import User, Post
 
 
 def index(request):
-    posts = Post.objects.order_by("-created_at")
 
     if request.method == "POST" and request.user.is_authenticated:
         content = (request.POST.get("content") or "").strip()
@@ -16,7 +17,12 @@ def index(request):
             Post.objects.create(author=request.user, content=content)
         return HttpResponseRedirect(reverse("index"))
     
-    return render(request, "network/index.html", {"posts": posts})
+    posts = Post.objects.order_by("-created_at")
+    p = Paginator(posts, 10)
+    page_number = request.GET.get("page")
+    page_obj = p.get_page(page_number)
+    
+    return render(request, "network/index.html", {"posts": page_obj})
 
 
 def login_view(request):
@@ -83,6 +89,9 @@ def profile(request, username):
         return HttpResponseRedirect(reverse("profile", args=[p_user.username]))
     
     posts = p_user.posts.order_by("-created_at")
+    p = Paginator(posts, 10)
+    page_number = request.GET.get("page")
+    page_obj = p.get_page(page_number)
 
     followers, following = p_user.followers.count(), p_user.following.count()
 
@@ -92,9 +101,18 @@ def profile(request, username):
     )
     context = {
         "p_user": p_user,
-        "posts": posts,
+        "posts": page_obj,
         "followers": followers,
         "following": following,
         "is_following": is_following,
     }
     return render(request, "network/profile.html", context)
+
+@login_required(login_url='/login/')
+def following(request):
+    posts = Post.objects.filter(author__in=request.user.following.all()).order_by("-created_at")
+    p = Paginator(posts, 10)
+    page_number = request.GET.get("page")
+    page_obj = p.get_page(page_number)
+
+    return render(request, "network/following.html", {"posts": page_obj})
