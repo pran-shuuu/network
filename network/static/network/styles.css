@@ -1,0 +1,215 @@
+:root {
+  --bg: #0e1013;
+  --surface: #15191f;
+  --surface-2: #1c2129;
+  --border: #2a313d;
+  --text: #e6eaf0;
+  --muted: #8f98a8;
+  --accent: #e5e7eb;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --danger: #f87171;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.navbar {
+  background: rgba(14, 16, 19, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 1.25rem;
+}
+
+.navbar-brand,
+.navbar-light .navbar-brand,
+.navbar-light .navbar-nav .nav-link {
+  color: var(--text) !important;
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: var(--muted) !important;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+  color: var(--text) !important;
+  background: var(--accent-soft);
+}
+
+.body {
+  max-width: 680px;
+  margin: 2rem auto 4rem;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+form[method="post"]:not([action*="profile"]) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #6b7280;
+}
+
+[data-post-id] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.9rem;
+  transition: border-color 0.15s ease;
+}
+
+[data-post-id]:hover {
+  border-color: #3b4454;
+}
+
+[data-post-id] > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+[data-post-id] a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+[data-post-id] a:hover {
+  text-decoration: underline;
+}
+
+.post-content {
+  margin: 0 0 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.975rem;
+}
+
+button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #262d38;
+  border-color: #4b5563;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button[type="submit"] {
+  margin-top: 0.65rem;
+  background: var(--accent);
+  color: #0e1013;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.like-count {
+  display: inline-block;
+  min-width: 1.25rem;
+  text-align: right;
+  margin-right: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.like-btn[aria-pressed="true"] {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.edit-post-btn {
+  margin-right: 0.4rem;
+}
+
+[data-post-id] textarea {
+  margin-bottom: 0.5rem;
+}
+
+[data-post-id] > div:last-child button + button {
+  margin-left: 0.4rem;
+}
+
+.body > a[href*="?page="] {
+  display: inline-block;
+  margin: 0.5rem 0.5rem 0 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.body > a[href*="?page="]:hover {
+  background: var(--surface-2);
+}

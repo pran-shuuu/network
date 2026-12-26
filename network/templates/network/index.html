@@ -18,6 +18,10 @@
             {% if user.is_authenticated and user == post.author %}
                 <button type="button" class="edit-post-btn">Edit</button>
             {% endif %}
+            <span class="like-count">{{ post.likes.count }}</span>
+            <button type="button" class="like-btn" aria-pressed="{% if user in post.likes.all %}true{% else %}false{% endif %}">
+            {% if user in post.likes.all %}&#128078;{% else %}&#128077;{% endif %}
+            </button>
         </div>
     {% endfor %}
     {% if posts.has_previous %}

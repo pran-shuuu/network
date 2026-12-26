@@ -143,3 +143,18 @@ def edit_post(request, post_id):
         return JsonResponse({"id": post.id, "content": content}, status=200)
     else:
         return JsonResponse({"error": "Method not allowed."}, status=405)
+
+@login_required
+def like(request, post_id):
+    if request.method != "POST":
+        return JsonResponse({"error": "Method not allowed."}, status=405)
+
+    post = get_object_or_404(Post, pk=post_id)
+    if post.likes.filter(pk=request.user.pk).exists():
+        post.likes.remove(request.user)
+        liked = False
+    else:
+        post.likes.add(request.user)
+        liked = True
+
+    return JsonResponse({"liked": liked, "likes_count": post.likes.count()})

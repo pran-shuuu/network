@@ -63,3 +63,26 @@ document.addEventListener("click", event => {
     btn.hidden = false;
     });
 })
+document.addEventListener("click", async event => {
+    
+    const likeBtn = event.target.closest(".like-btn");
+    if (!likeBtn) return;
+    
+
+    const card = likeBtn.closest("[data-post-id]");
+    const postId = card.dataset.postId;
+    const countEl = card.querySelector(".like-count");
+    const res = await fetch(`/posts/${postId}/like`, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken"),
+        },
+    });
+
+    if (!res.ok) return;
+
+    const data = await res.json();
+    countEl.textContent = data.likes_count;
+    likeBtn.setAttribute("aria-pressed", data.liked);
+    likeBtn.innerHTML = data.liked ? "&#128078;" : "&#128077;";
+})
