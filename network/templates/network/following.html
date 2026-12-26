@@ -2,9 +2,16 @@
 
 {% block body %}
     {% for post in posts %}
-        <a href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a>, 
-        {{ post.content }}, 
-        {{ post.created_at }}
+        <div data-post-id="{{ post.id }}">
+            <div>
+                <a href="{% url 'profile' post.author.username %}">@{{ post.author.username }}</a> · 
+                <span title="{{ post.created_at }}">{{ post.created_at|date:"M d, Y · g:i A" }}</span>
+            </div>
+            <p class="post-content">{{ post.content }}</p>
+            {% if user.is_authenticated and user == post.author %}
+                <button type="button" class="edit-post-btn">Edit</button>
+            {% endif %}
+        </div>
     {% endfor %}
     {% if posts.has_previous %}
         <a href="?page={{ posts.previous_page_number }}">Previous</a>

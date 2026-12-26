@@ -1,10 +1,11 @@
 from django.contrib.auth import authenticate, login, logout
 from django.db import IntegrityError
-from django.http import HttpResponse, HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+import json
 
 from .models import User, Post
 
@@ -116,3 +117,29 @@ def following(request):
     page_obj = p.get_page(page_number)
 
     return render(request, "network/following.html", {"posts": page_obj})
+
+def edit_post(request, post_id):
+    if not request.user.is_authenticated:
+        return JsonResponse(
+        {'error': 'Forbidden.'},
+        status=403,
+        )
+    if request.method == "PUT":
+        post = get_object_or_404(Post, pk=post_id)
+        if post.author != request.user:
+            return JsonResponse(
+                    {'error': 'Forbidden.'},
+                    status=403,
+                    )
+        data = json.loads(request.body)
+        content = (data.get("content") or "").strip()
+        if not content:
+            return JsonResponse(
+                                {'error': 'Bad Request.'},
+                                status=400,
+                                )
+        post.content = content
+        post.save(update_fields=["content"])
+        return JsonResponse({"id": post.id, "content": content}, status=200)
+    else:
+        return JsonResponse({"error": "Method not allowed."}, status=405)

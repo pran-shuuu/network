@@ -9,5 +9,6 @@ urlpatterns = [
     path("logout", views.logout_view, name="logout"),
     path("register", views.register, name="register"),
     path("following", views.following, name="following"),
+    path("posts/<int:post_id>/edit", views.edit_post, name="edit_post"),
     path("<str:username>", views.profile, name="profile")
 ]
